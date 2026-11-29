@@ -1,0 +1,4 @@
+node_modules/
+.env
+# Carpeta local con las ramas de cada servicio (git worktree)
+ramas/
