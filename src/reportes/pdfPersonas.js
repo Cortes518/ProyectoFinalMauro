@@ -31,14 +31,23 @@ function encabezado(doc, { correo, generadoEn, total }) {
   lineaSeparadora(doc);
 }
 
+// Texto con sangría en TODAS sus líneas (una URL larga baja alineada, no al margen)
+function item(doc, texto) {
+  const x = doc.page.margins.left + 15;
+  doc.text(texto, x, doc.y, { width: doc.page.width - doc.page.margins.right - x });
+  doc.x = doc.page.margins.left;
+}
+
 function seccion(doc, titulo, elementos, aTexto) {
   doc.font('Helvetica-Bold').fontSize(10).fillColor('black').text(titulo);
   doc.font('Helvetica').fontSize(10);
   if (!elementos.length) {
-    doc.fillColor(GRIS).text('Sin registros', { indent: 15 }).fillColor('black');
+    doc.fillColor(GRIS);
+    item(doc, 'Sin registros');
+    doc.fillColor('black');
     return;
   }
-  for (const elemento of elementos) doc.text(`•  ${limpiar(aTexto(elemento))}`, { indent: 15 });
+  for (const elemento of elementos) item(doc, `•  ${limpiar(aTexto(elemento))}`);
 }
 
 function persona(doc, p, numero) {
