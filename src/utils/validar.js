@@ -39,19 +39,21 @@ function enteroPositivo(valor, campo) {
   return numero;
 }
 
-// Asigna cada dato con su setter y junta TODOS los errores en una sola respuesta 400
-function asignar(entidad, datos) {
+// Ejecuta todas las validaciones y junta TODOS los errores en una sola respuesta 400.
+// Recibe { campo: () => valorValidado } y devuelve { campo: valorValidado }.
+function validarTodo(validaciones) {
+  const resultado = {};
   const detalles = [];
-  for (const [campo, valor] of Object.entries(datos)) {
+  for (const [campo, validar] of Object.entries(validaciones)) {
     try {
-      entidad[campo] = valor;
+      resultado[campo] = validar();
     } catch (error) {
       if (!(error instanceof AppError)) throw error;
       detalles.push(...error.detalles);
     }
   }
   if (detalles.length) throw new AppError(400, 'Datos inválidos', detalles);
-  return entidad;
+  return resultado;
 }
 
-module.exports = { falla, texto, correo, passwordSegura, enteroPositivo, asignar };
+module.exports = { falla, texto, correo, passwordSegura, enteroPositivo, validarTodo };
