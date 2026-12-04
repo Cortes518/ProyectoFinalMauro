@@ -492,7 +492,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                  "if (pm.response.code < 300) pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
             }
@@ -695,7 +695,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                  "if (pm.response.code < 300) pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
             }
@@ -915,7 +915,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('usuarioId', pm.response.json().id);"
+                  "if (pm.response.code < 300) pm.collectionVariables.set('usuarioId', pm.response.json().id);"
                 ]
               }
             }
@@ -1163,7 +1163,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('telefonoId', pm.response.json().id);"
+                  "if (pm.response.code < 300) pm.collectionVariables.set('telefonoId', pm.response.json().id);"
                 ]
               }
             }
@@ -1383,7 +1383,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('redSocialId', pm.response.json().id);"
+                  "if (pm.response.code < 300) pm.collectionVariables.set('redSocialId', pm.response.json().id);"
                 ]
               }
             }
