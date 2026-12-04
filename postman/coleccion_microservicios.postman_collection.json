@@ -17,15 +17,15 @@
   "variable": [
     {
       "key": "authUrl",
-      "value": "https://srv-autenticacion.onrender.com"
+      "value": "http://localhost:3001"
     },
     {
       "key": "gestionUrl",
-      "value": "https://srv-gestion.onrender.com"
+      "value": "http://localhost:3000"
     },
     {
       "key": "reportesUrl",
-      "value": "https://srv-reportes.onrender.com"
+      "value": "http://localhost:3002"
     },
     {
       "key": "token",
