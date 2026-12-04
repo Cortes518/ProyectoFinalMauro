@@ -5,9 +5,9 @@ secretos de Google/Facebook y llaves de EmailJS antes de guardar.
 
 | Archivo sugerido | Qué debe mostrar |
 |---|---|
-| `01_render_srv-autenticacion.png` | Servicio desplegado, con la rama `srv-autenticacion` y estado *Live* |
-| `02_render_srv-gestion.png` | Servicio desplegado, con la rama `srv-gestion` |
-| `03_render_srv-reportes.png` | Servicio desplegado, con la rama `srv-reportes` |
+| `01_vercel_srv-autenticacion.png` | Proyecto en Vercel con la rama `srv-autenticacion` y el despliegue de producción en estado *Ready* |
+| `02_vercel_srv-gestion.png` | Proyecto en Vercel con la rama `srv-gestion` en *Ready* |
+| `03_vercel_srv-reportes.png` | Proyecto en Vercel con la rama `srv-reportes` en *Ready* |
 | `04_registro.png` | `POST /api/auth/registro` respondiendo 201 en Postman |
 | `05_correo_verificacion.png` | El correo con el código recibido en la bandeja (de un destinatario distinto al suyo) |
 | `06_verificar_y_login.png` | `POST /api/auth/verificar` 200 y `POST /api/auth/login` 200 con el token |
