@@ -50,13 +50,12 @@ Reglas que se cumplen:
 
 ### Direcciones desplegadas
 
-> Complete esta tabla con sus direcciones reales después de desplegar.
 
 | Servicio | Rama | Plataforma | Dirección pública |
 |---|---|---|---|
-| Autenticación | `srv-autenticacion` | Render | `https://SU-srv-autenticacion.onrender.com` |
-| Gestión de personal | `srv-gestion` | Render | `https://SU-srv-gestion.onrender.com` |
-| Reportes | `srv-reportes` | Render | `https://SU-srv-reportes.onrender.com` |
+| Autenticación | `srv-autenticacion` | Vercel | `https://srv-autenticacion-equipo-dinamita2.vercel.app` |
+| Gestión de personal | `srv-gestion` | Vercel | `https://srv-gestion-equipo-dinamita2.vercel.app` |
+| Reportes | `srv-reportes` | Vercel | `https://srv-reportes-equipo-dinamita2.vercel.app` |
 
 ---
 
@@ -157,13 +156,13 @@ Cada rama tiene su `.env.example` sin valores secretos.
 | Variable | Ejemplo / descripción |
 |---|---|
 | `PORT` | 3001 (en la nube lo pone la plataforma) |
-| `PUBLIC_URL` | Dirección pública de este servicio, p. ej. `https://SU-srv-autenticacion.onrender.com`. Con ella se arman las direcciones de retorno de Google y Facebook |
+| `PUBLIC_URL` | Dirección pública de este servicio, p. ej. `https://srv-autenticacion-equipo-dinamita2.vercel.app`. Con ella se arman las direcciones de retorno de Google y Facebook |
 | `DATABASE_URL` | Cadena del pooler de Supabase |
 | `DB_SSL` | `true` (solo `false` para una base local sin SSL) |
 | `JWT_SECRET` | Texto largo y aleatorio. **El mismo en los tres servicios** |
 | `JWT_EXPIRES_IN` | Duración del token, p. ej. `1h`, `30m`, `7d` |
 | `CORS_ORIGIN` | `*` o lista separada por comas |
-| `APP_REDIRECT_URL` | Entrega: `https://SU-srv-autenticacion.onrender.com/api/auth/oauth/resultado`. Revisión en clase: `miapp://auth` |
+| `APP_REDIRECT_URL` | Entrega: `https://srv-autenticacion-equipo-dinamita2.vercel.app/api/auth/oauth/resultado`. Revisión en clase: `miapp://auth` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credenciales OAuth de Google |
 | `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` | Credenciales de la app de Meta |
 | `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY` | Credenciales de EmailJS |
@@ -183,7 +182,7 @@ Cada rama tiene su `.env.example` sin valores secretos.
 |---|---|
 | `PORT` | 3002 |
 | `JWT_SECRET` | El mismo de autenticación |
-| `GESTION_URL` | Dirección pública de gestión, p. ej. `https://SU-srv-gestion.onrender.com` |
+| `GESTION_URL` | Dirección pública de gestión, p. ej. `https://srv-gestion-equipo-dinamita2.vercel.app` |
 | `GESTION_TIMEOUT_MS` | Espera máxima por gestión (por defecto 45000; Render gratis tarda ~1 min en despertar) |
 | `CORS_ORIGIN` | `*` |
 
@@ -197,7 +196,7 @@ Cada rama tiene su `.env.example` sin valores secretos.
 2. **APIs y servicios → Pantalla de consentimiento OAuth**: tipo *Externo*, en modo *Prueba*; agregue su correo (y el del instructor) como **usuarios de prueba**.
 3. **Credenciales → Crear credenciales → ID de cliente de OAuth → Aplicación web**.
 4. **URI de redireccionamiento autorizados**:
-   - `https://SU-srv-autenticacion.onrender.com/api/auth/google/callback`
+   - `https://srv-autenticacion-equipo-dinamita2.vercel.app/api/auth/google/callback`
    - (local) `http://localhost:3001/api/auth/google/callback`
 5. Copie el ID y el secreto en `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`. Se piden solo los permisos `openid email profile`.
 
@@ -205,7 +204,7 @@ Cada rama tiene su `.env.example` sin valores secretos.
 
 1. [Meta for Developers](https://developers.facebook.com/) → **Crear app** → caso de uso *Autenticar y solicitar datos a los usuarios con el inicio de sesión con Facebook*.
 2. **Inicio de sesión con Facebook → Configuración → URI de redireccionamiento de OAuth válidos**:
-   `https://SU-srv-autenticacion.onrender.com/api/auth/facebook/callback` (Facebook exige HTTPS; en local use un túnel como `ngrok`).
+   `https://srv-autenticacion-equipo-dinamita2.vercel.app/api/auth/facebook/callback` (Facebook exige HTTPS; en local use un túnel como `ngrok`).
 3. **Configuración de la app → Básica**: copie el *Identificador de la app* y la *Clave secreta* en `FACEBOOK_APP_ID` y `FACEBOOK_APP_SECRET`.
 4. Permisos solicitados: `email,public_profile`. En **modo desarrollo** solo pueden ingresar cuentas con un rol en la app (agréguelas en *Roles*).
 
@@ -387,7 +386,7 @@ Ninguno es código de una librería: no se usa Passport ni el `EventEmitter` de 
 ## 12. Integración con React Native
 
 - **Correo:** `POST /api/auth/registro` → el usuario escribe el código → `POST /api/auth/verificar` → `POST /api/auth/login`.
-- **Google / Facebook:** la app abre `https://SU-srv-autenticacion/api/auth/google` en el navegador del sistema
+- **Google / Facebook:** la app abre `https://srv-autenticacion-equipo-dinamita2.vercel.app/api/auth/google` en el navegador del sistema
   (por ejemplo `WebBrowser.openAuthSessionAsync(url, 'miapp://auth')` en Expo). El backend termina el flujo y redirige a
   `APP_REDIRECT_URL` = `miapp://auth?codigo=...`. La app toma `codigo` y lo cambia por el JWT en `POST /api/auth/oauth/token`.
   Si algo falla, llega `miapp://auth?error=mensaje`.

@@ -17,15 +17,15 @@
   "variable": [
     {
       "key": "authUrl",
-      "value": "http://localhost:3001"
+      "value": "https://srv-autenticacion-equipo-dinamita2.vercel.app"
     },
     {
       "key": "gestionUrl",
-      "value": "http://localhost:3000"
+      "value": "https://srv-gestion-equipo-dinamita2.vercel.app"
     },
     {
       "key": "reportesUrl",
-      "value": "http://localhost:3002"
+      "value": "https://srv-reportes-equipo-dinamita2.vercel.app"
     },
     {
       "key": "token",
