@@ -245,6 +245,9 @@ Después de desplegar autenticación, registre su dirección de retorno en Googl
 Un proyecto por servicio. En **Settings → Environments → Production → Branch Tracking** elija la rama del servicio
 y entregue el **dominio de producción** (las vistas previas pueden pedir inicio de sesión). Use la cadena del pooler en
 **modo transaction (puerto 6543)**. La app exporta `app` y solo abre el puerto si `VERCEL` no está definido (`src/index.js`).
+Cada rama trae `api/index.js` (la función que importa la app) y `vercel.json`, que envía todas las rutas a esa función.
+En `srv-reportes`, `vercel.json` incluye además las fuentes de pdfkit (`node_modules/pdfkit/js/data`), que Vercel no
+empaqueta por sí solo.
 
 ### Lo que cambia en la nube
 
