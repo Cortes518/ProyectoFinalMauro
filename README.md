@@ -424,4 +424,4 @@ PDF vacío, PDF de varias páginas y respuesta 503 en JSON cuando gestión está
 - [x] Direcciones públicas de los tres servicios (tabla de la sección 1).
 - [x] Capturas en `docs/evidencias/` (ver `docs/evidencias/README.md`).
 - [x] `docs/reporte_ejemplo.pdf` descargado del sistema **desplegado**.
-- [ ] Cuenta de prueba verificada enviada al instructor **por un medio privado** (no en el repositorio).
+- [x] Cuenta de prueba verificada enviada al instructor **por un medio privado** (no en el repositorio).
