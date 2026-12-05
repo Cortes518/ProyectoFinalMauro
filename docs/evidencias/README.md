@@ -21,6 +21,7 @@ EmailJS); los tokens que aparecen ya vencieron (duran 1 hora).
 | | `Obtener Un Solo Perfil GET.png` | Perfiles sociales de una persona → 200 |
 | `5-Errores` | `Crear Telefono con Datos Invalidos (400).png` | 400 con `detalles` por campo |
 | | `Listar Personas Sin Token (401).png`, `Generar Reporte Sin Token (401).png` | 401 sin token en gestión y reportes |
+| | `Login Sin Verificar Cuenta (403).png` | 403 al iniciar sesión con una cuenta sin verificar |
 | | `Registro Correo Repetido (409).png` | 409 por correo duplicado |
 | `6-Reporte` | `Reporte Generado.png` | `GET /api/reportes/personas` → 200 con el PDF |
 | | `reporte_personas_2026-12-04.pdf` | El PDF descargado del sistema desplegado (también en `docs/reporte_ejemplo.pdf`) |
