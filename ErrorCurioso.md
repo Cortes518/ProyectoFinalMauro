@@ -52,12 +52,3 @@ Por eso **cambiar el DNS no lo arregla**: el problema no está en resolver el no
 - Una VPN como Cloudflare WARP.
 - Reiniciar el router, revisar que no tenga un filtro de contenido o control parental activo, y reportar el
   caso al soporte del proveedor.
-
-## Un error relacionado: direcciones de Render ocupadas
-
-Al principio la colección de Postman traía direcciones por defecto como `https://srv-gestion.onrender.com`.
-En Render cada nombre de servicio es único para todos los usuarios, y esas direcciones ya eran de **otro
-proyecto**. Las pruebas respondían 200, pero contra un sistema ajeno: los campos (`nombre`, `ciudad`) y los
-datos no coincidían con los míos. Se detectó al ver que `GET /` respondía otro nombre de servicio. La
-colección ahora usa `localhost` por defecto, y al desplegar se reemplazan por las direcciones que asigna
-Render a cada servicio.

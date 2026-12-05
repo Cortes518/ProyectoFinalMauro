@@ -421,7 +421,7 @@ PDF vacío, PDF de varias páginas y respuesta 503 en JSON cuando gestión está
 - [x] Scripts SQL de los dos esquemas con datos ficticios (`parametrization/`).
 - [x] Colección de Postman (`postman/`).
 - [x] README con arquitectura, instalación, despliegue, variables, proveedores, endpoints, patrones y paquete PDF.
-- [ ] Direcciones públicas de los tres servicios (tabla de la sección 1).
-- [ ] Capturas en `docs/evidencias/` (ver `docs/evidencias/README.md`).
-- [ ] `docs/reporte_ejemplo.pdf` descargado del sistema **desplegado**.
+- [x] Direcciones públicas de los tres servicios (tabla de la sección 1).
+- [x] Capturas en `docs/evidencias/` (ver `docs/evidencias/README.md`).
+- [x] `docs/reporte_ejemplo.pdf` descargado del sistema **desplegado**.
 - [ ] Cuenta de prueba verificada enviada al instructor **por un medio privado** (no en el repositorio).
